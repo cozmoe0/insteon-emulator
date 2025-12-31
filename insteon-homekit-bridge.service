@@ -1,0 +1,23 @@
+[Unit]
+Description=Insteon-HomeKit Bridge
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/insteon-homekit-bridge
+ExecStart=/home/pi/insteon-homekit-bridge/target/release/insteon-homekit-bridge
+Restart=always
+RestartSec=10
+Environment="RUST_LOG=info"
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/pi/insteon-homekit-bridge/homekit_data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,47 @@
+# Insteon-HomeKit Bridge Configuration
+# This is an example configuration file. Copy this to config.toml and customize.
+
+[insteon]
+# Serial port path for the Insteon PowerLinc Modem (PLM)
+# Linux: typically /dev/ttyUSB0 or /dev/ttyACM0
+# macOS: typically /dev/tty.usbserial-XXXXXXXX
+# Windows: typically COM3 or COM4
+serial_port = "/dev/ttyUSB0"
+
+# Baud rate for PLM communication (typically 19200)
+baud_rate = 19200
+
+[homekit]
+# HomeKit pairing PIN (format: XXX-XX-XXX)
+# Use this PIN to pair your iPhone/iPad with the bridge
+pin = "031-45-154"
+
+# Port for the HomeKit server
+port = 8080
+
+# Device configuration
+# Add all your Insteon devices here
+[[devices]]
+address = "1A.2B.3C"        # Insteon device address
+name = "Living Room Light"   # Friendly name (shown in Apple Home)
+type = "dimmer"              # Device type: switch, dimmer, plug, outlet
+
+[[devices]]
+address = "4D.5E.6F"
+name = "Kitchen Switch"
+type = "switch"
+
+[[devices]]
+address = "7A.8B.9C"
+name = "Bedroom Lamp"
+type = "plug"
+
+[[devices]]
+address = "AA.BB.CC"
+name = "Hallway Light"
+type = "dimmer"
+
+# To find your Insteon device addresses:
+# 1. Check the label on your Insteon device
+# 2. Use the Insteon app to view device information
+# 3. Use an Insteon PLM tool to scan the network
